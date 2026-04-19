@@ -2,6 +2,9 @@
 
 const express = require("express");
 const cors = require("cors");
+const dotenv = require("dotenv");
+dotenv.config();
+
 
 const { createClient } = require("@supabase/supabase-js");
 
@@ -10,8 +13,8 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
-const SUPABASE_URL = "https://razfvcrhrgcuxfrkdhnq.supabase.co/";
-const SUPABASE_KEY = "sb_secret_tytIpDR0wkMyTWIB1FNG1g_mbrpn4X-";
+const SUPABASE_URL = process.env.SUPABASE_URL;
+const SUPABASE_KEY = process.env.SUPABASE_KEY;
 
 const supabase = createClient(
     SUPABASE_URL,
